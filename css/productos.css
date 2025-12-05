@@ -1,0 +1,687 @@
+.catalogo-principal {
+  display: grid;
+  /* Define 2 columnas: 1 de 250px para los filtros, y el resto para los productos */
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 40px auto; /* Centrar el contenedor principal */
+  padding: 0 20px;
+}
+
+/* El listado de productos también es un grid */
+.listado-productos {
+  display: grid;
+  /* Define la cuadrícula para las tarjetas: 3 columnas de igual tamaño */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+
+.product-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden; /* Para que la imagen respete el borde */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  background-color: white;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px; /* Altura fija para uniformidad (o usar aspect-ratio) */
+  object-fit: cover; /* Asegura que la imagen cubra el área sin deformarse */
+}
+
+.region-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--caribe); /* Usar tus variables CSS */
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.sidebar-filtros {
+  position: sticky; /* Habilitar el comportamiento fijo */
+  top: 67px; /* Separación del top del navegador (debajo de la navbar) */
+  align-self: start;
+  padding: 20px;
+  background-color: #fcfcfc;
+  border-radius: 12px;
+}
+
+
+.sidebar-filtros h3 {
+  font-size: 24px;
+  color: var(--color-text-dark); /* Asumo que es un color oscuro */
+  margin-bottom: 10px;
+}
+
+.sidebar-filtros hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 15px 0;
+}
+
+/* 1. Etiquetas de Región */
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.etiquetas a {
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--default-tag-color);
+  background-color: var(--default-tag-bg);
+  transition: all 0.2s ease;
+  border: 1px solid #ddd;
+}
+
+.etiquetas a:hover {
+  background-color: var(--botones);
+  color: white;
+}
+/* Estilo para el estado activo (El estilo por defecto de activación) */
+.etiquetas a.activo-filtro {
+  /* Aquí puedes poner un color genérico o un color de marca si quieres que predomine */
+  background-color: var(--botones);
+  color: white;
+  border-color: var(--botones);
+}
+
+/* CRUCIAL: Sobreescribir con el color de región cuando está activo */
+.etiquetas a.activo-filtro.amazonia-tag {
+  background-color: var(--amazonia);
+  border-color: var(--amazonia);
+  color: white;
+}
+
+.etiquetas a.activo-filtro.andina-tag {
+  background-color: var(--andina);
+  border-color: var(--andina);
+  color: white;
+}
+
+.etiquetas a.activo-filtro.caribe-tag {
+  background-color: var(--caribe);
+  border-color: var(--caribe);
+  color: white;
+}
+
+.etiquetas a.activo-filtro.insular-tag {
+  background-color: var(--insular);
+  border-color: var(--insular);
+  color: white;
+}
+
+.etiquetas a.activo-filtro.pacifica-tag {
+  background-color: var(--pacifica);
+  border-color: var(--pacifica);
+  color: white;
+}
+
+.etiquetas a.activo-filtro.orinoquia-tag {
+  background-color: var(--orinoquia);
+  border-color: var(--orinoquia);
+  color: white;
+}
+/* 2. Filtros de Checkbox (Categoría y Colores/Material) */
+.Categoria,
+.colmate {
+  margin-bottom: 20px;
+}
+
+.Categoria h4,
+.colmate h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* Estilo para alinear checkbox y label */
+.Categoria input[type="checkbox"],
+.colmate input[type="checkbox"] {
+  margin-right: 5px;
+}
+
+.Categoria label,
+.colmate label {
+  font-size: 16px;
+  display: block; /* Para que cada par input/label ocupe su propia línea */
+  margin-bottom: 5px;
+}
+
+/* 3. Filtro de Precio */
+.precio {
+  margin-bottom: 20px;
+}
+
+.precio input[type="range"] {
+  width: 100%;
+  margin: 10px 0;
+}
+
+.precio #valor-precio {
+  text-align: center;
+  font-weight: bold;
+  color: var(--botones); /* Para resaltar el valor actual */
+}
+
+/* 4. Buscador */
+.buscar {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 5px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.buscar input[type="search"] {
+  border: none;
+  padding: 10px;
+  flex-grow: 1; /* Ocupa el espacio restante */
+  outline: none;
+  font-size: 16px;
+}
+
+.buscar svg {
+  width: 24px; /* Tamaño más pequeño para el icono */
+  height: 24px;
+  margin-right: 8px;
+  cursor: pointer;
+  fill: var(--color-text-dark); /* Color oscuro para el icono */
+  padding: 5px;
+}
+.product-header {
+  position: relative; /* CRUCIAL: Necesario para posicionar el badge */
+}
+
+.product-info {
+  padding: 15px;
+}
+
+.product-info h4 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.price {
+  color: var(--botones);
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.btn-ver-producto {
+  background-color: var(--botones);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.btn-ver-producto:hover {
+  background-color: #d8452b; /* Tono más oscuro de --botones */
+}
+
+.region-badge {
+  /* Mantén esta regla, pero asegúrate de tener una variable para cada región */
+  position: absolute;
+  /* ... otros estilos ... */
+}
+.pagination {
+  /* Ocupar las 3 columnas de producto en la cuadrícula principal */
+  grid-column: 2 / 3; /* Asegura que la paginación se alinee debajo de los productos */
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+.pagination button {
+  background: #fcfcfc;
+  border: 1px solid #ccc;
+  padding: 8px 15px;
+  margin: 0 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Esto es para el espacio en blanco que dejaste al final del mockup */
+.banner {
+  grid-column: 1 / 3; /* Ocupar ambas columnas (sidebar y productos) */
+  height: 150px; /* Altura de ejemplo */
+  background-color: #f7f3e9; /* Color de fondo base */
+  border: 1px dashed #ccc; /* Línea de contorno para verlo */
+}
+/* Nuevo estilo para alinear input y label horizontalmente */
+.filter-option {
+  display: flex; /* Habilitar flexbox */
+  align-items: center; /* Centrar verticalmente el checkbox y el texto */
+  margin-bottom: 5px;
+  gap: 8px; /* Espacio entre el checkbox y el label */
+}
+
+.filter-option label {
+  /* Anular cualquier display: block que pueda haber heredado */
+  display: inline-block;
+  margin-bottom: 0; /* Eliminar cualquier margen inferior que rompa la línea */
+}
+/* Modificar estas reglas de .buscar */
+.buscar {
+  /* Deshabilita el display: flex que los pone uno al lado del otro */
+  /* display: flex; <--- Si lo tienes, remuévelo o coméntalo */
+
+  /* CRUCIAL: Contenedor de referencia para el posicionamiento absoluto del SVG */
+  position: relative;
+
+  /* Asegúrate de que tenga el tamaño del input */
+  width: 100%;
+
+  /* Ajustes visuales: */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 20px;
+  padding: 0; /* Quitamos el padding del contenedor principal */
+  overflow: hidden;
+}
+
+/* Estilo para el campo de entrada (Input) */
+.buscar input[type="search"] {
+  /* Ocupa todo el ancho del contenedor */
+  width: 100%;
+  /* Deja espacio a la izquierda para el SVG */
+  padding: 10px 10px 10px 45px; /* CRUCIAL: Aumentar el padding izquierdo */
+  border: none;
+  outline: none;
+  font-size: 16px;
+  box-sizing: border-box; /* Asegura que el padding no afecte el ancho total */
+}
+
+/* Estilo para el Icono SVG */
+.buscar svg {
+  /* CRUCIAL: Posicionamiento absoluto dentro del .buscar */
+  position: absolute;
+  top: 50%; /* Lo mueve a la mitad del contenedor verticalmente */
+  left: 10px; /* Separación del borde izquierdo */
+  transform: translateY(-50%); /* Ajuste fino para centrarlo verticalmente */
+
+  /* Reajustar tamaño y color del icono */
+  width: 24px;
+  height: 24px;
+  fill: #333; /* Color oscuro para el icono */
+  z-index: 10; /* Asegura que esté por encima del input */
+  pointer-events: none; /* Permite hacer clic en el input incluso si el SVG está encima */
+}
+.region-badge {
+  position: absolute; /* Permite posicionarlo libremente */
+  top: 10px; /* Distancia desde la parte superior */
+  left: 10px; /* Distancia desde la izquierda */
+  padding: 5px 10px; /* Espaciado interno */
+  background-color: var(
+    --color-principal,
+    #ea580c
+  ); /* Color por defecto o variable */
+  color: white; /* Color del texto */
+  font-size: 0.8rem; /* Tamaño de fuente */
+  font-weight: bold; /* Negrita */
+  border-radius: 5px; /* Bordes redondeados */
+  z-index: 15; /* CRÍTICO: Asegura que esté por encima de la imagen y otras cosas */
+  text-transform: uppercase; /* Opcional: todo en mayúsculas */
+}
+
+/* --- Estilos para la ETIQUETA DE ESTADO (status-tag) --- */
+/* Esta etiqueta es la que en tu imagen de ejemplo dice "¡Nueva!" en rojo */
+.status-tag {
+  position: absolute; /* Permite posicionarlo libremente */
+  top: 10px; /* Distancia desde la parte superior */
+  right: 10px; /* Distancia desde la derecha */
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  z-index: 15; /* CRÍTICO: Asegura que esté por encima de la imagen y otras cosas */
+  text-transform: uppercase;
+  background-color: red; /* Color rojo de ejemplo de tu imagen */
+}
+
+/* Ajustes de color para diferentes estados (según tus datos) */
+.status-tag.nuevo {
+  background-color: var(--color-exito, #4caf50); /* Verde para 'Nuevo' */
+}
+.status-tag.agotándose {
+  /* Fíjate en el guion si tu estado tiene espacios, por el replace(/ /g, '-') */
+  background-color: var(
+    --color-alerta,
+    #ff9800
+  ); /* Naranja para 'Agotándose' */
+}
+.status-tag.oferta {
+  background-color: var(--color-oferta, #f44336); /* Rojo para 'Oferta' */
+}
+/* Agrega más si tienes otros estados como 'Destacado', 'Popular', etc. */
+/* Ejemplo: */
+.status-tag.destacado {
+  background-color: #673ab7; /* Morado */
+}
+.status-tag.popular {
+  background-color: #03a9f4; /* Azul */
+}
+/* Agrega este bloque de código en la parte superior de tu archivo CSS */
+:root {
+  /* Colores base (ajusta estos a los colores que deseas para cada región) */
+  --default-region: #555;
+  --botones: #ea580c;
+
+  /* Variables de Color para las Regiones (Crucial) */
+  --caribe-tag: #3cb371; /* Azul brillante */
+  --andina-tag: #ffa500; /* Verde */
+  --pacifica-tag: #1e90ff; /* Púrpura */
+  --amazonia-tag: #ff6347; /* Verde claro */
+  --orinoquia-tag: #ffd700; /* Amarillo/Dorado */
+  --insular-tag: #32cd32; /* Azul claro */
+
+  /* Variables de Color para los Estados/Tags */
+  --color-exito: #4caf50; /* Verde para Nuevo */
+  --color-alerta: #ff9800; /* Naranja para Agotándose */
+  --color-oferta: #f44336; /* Rojo para Oferta */
+  /* ... define más si usas Destacado, etc. ... */
+  --default-tag-bg: #eee;
+  --default-tag-color: #333;
+}
+
+/* --- Ajuste de la Regla .region-badge (Ya la tienes, pero la revisamos) --- */
+/* Asegúrate de que esta regla exista y que NO tenga un background-color fijo */
+.region-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  /* El background-color viene del JS/estilo inline */
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 5px;
+  z-index: 15; /* Importante que sea alto para estar sobre la imagen */
+  text-transform: uppercase;
+}
+
+/* --- Confirma que .product-header sea el punto de referencia --- */
+.product-header {
+  position: relative; /* ¡Esto es correcto y fundamental! */
+}
+.status-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px; /* ¡Lo coloca en la esquina opuesta! */
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  z-index: 15;
+  /* ... el resto de estilos de color... */
+}
+/* Contenedor principal de la paginación */
+.pagination {
+  /* Ocupar las 3 columnas de producto en la cuadrícula principal */
+  grid-column: 2 / 3;
+  display: flex; /* CRUCIAL: Usar flexbox para alinear los botones */
+  justify-content: center; /* Centrar los botones en la sección */
+  margin-top: 30px;
+  margin-bottom: 40px;
+  font-family: Arial, sans-serif; /* Fuente legible */
+}
+
+.pagination button {
+  /* Estilo base */
+  background: white;
+  color: var(--color-text-dark, #333);
+  border: 1px solid #ccc;
+  padding: 8px 14px;
+  margin: 0; /* Eliminar el margen para que se vean conectados */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #f0f0f0;
+}
+
+/* Estilos para el botón activo (el número de página actual) */
+.pagination button.activo {
+  background-color: var(--botones); /* Color de tu marca */
+  color: white;
+  border-color: var(--botones);
+  font-weight: bold;
+  z-index: 2; /* Asegura que la sombra se vea por encima */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* 🎨 Estilos para conectar los botones y redondear las esquinas */
+
+/* Botón ANTERIOR */
+.pagination button:first-child {
+  border-radius: 5px 0 0 5px; /* Redondear solo la esquina izquierda */
+}
+
+/* Botón SIGUIENTE */
+.pagination button:last-child {
+  border-radius: 0 5px 5px 0; /* Redondear solo la esquina derecha */
+}
+
+/* Todos los botones intermedios (los números) */
+.pagination button:not(:first-child):not(:last-child) {
+  margin-left: -1px; /* Superponer el borde para que se vean unidos */
+}
+
+/* Estado Desactivado (Anterior/Siguiente) */
+.pagination button:disabled {
+  cursor: not-allowed;
+  background-color: #eee;
+  color: #999;
+  opacity: 0.8;
+}
+
+
+.btn-cesta {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative; /* Para posicionar el contador */
+  color: var(--color-text-dark, #333);
+}
+
+.btn-cesta svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.contador {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: var(--botones, #ea580c); /* Tu color de marca */
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* --- ESTILO DEL MODAL DE LA CESTA RÁPIDA --- */
+.cesta-rapida-modal {
+  position: fixed; /* CRUCIAL: Para que flote */
+  top: 0;
+  right: 0; /* Lo posiciona a la derecha */
+  width: 350px; /* Ancho fijo para el panel */
+  height: 100%;
+  background-color: white;
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000; /* Asegura que esté por encima de todo */
+  transform: translateX(100%); /* Inicialmente oculto a la derecha */
+  transition: transform 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.cesta-rapida-modal.abierto {
+  transform: translateX(0); /* Lo hace visible */
+}
+
+.cesta-header {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cesta-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.btn-cerrar {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+  color: #999;
+}
+
+.cesta-items-container {
+  flex-grow: 1; /* Ocupa el espacio central */
+  padding: 15px;
+  overflow-y: auto; /* Para hacer scroll si hay muchos productos */
+}
+
+.cesta-vacia {
+  text-align: center;
+  color: #666;
+  margin-top: 50px;
+}
+
+.cesta-footer {
+  padding: 15px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.cesta-footer p {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.btn-ir-carrito {
+  display: block;
+  padding: 12px;
+  background-color: var(--botones, #ea580c);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+/* --- Estilos para los ítems dentro de la Cesta Rápida --- */
+
+.cesta-item {
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+
+.item-header-cesta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.item-nombre {
+  font-weight: bold;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.btn-cesta-eliminar {
+  background: none;
+  border: none;
+  color: red;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.btn-cesta-eliminar:hover {
+  opacity: 1;
+}
+
+.item-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.item-precio-unitario {
+  color: #666;
+  margin: 0;
+}
+
+.item-subtotal {
+  font-weight: 600;
+  text-align: right;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dotted #eee;
+}
+
+/* Estilos para el selector de cantidad (+ / Cantidad / -) */
+.cantidad-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.cantidad-selector button {
+  background: #f8f8f8;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  line-height: 1;
+  transition: background-color 0.2s;
+}
+
+.cantidad-selector button:hover {
+  background-color: #eee;
+}
+
+.cantidad-valor {
+  padding: 0 10px;
+  min-width: 20px;
+  text-align: center;
+  font-weight: bold;
+}

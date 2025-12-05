@@ -1,0 +1,105 @@
+/* 🔶 Tarjeta del formulario */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 15px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* 🔶 Caja de cantidad */
+.cantidad-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.cantidad-box button {
+  padding: 5px 10px;
+  border: none;
+  background: #d35400;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* 🔶 Botón guardar */
+.submit-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background: #d35400;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* 🔶 Contenedor de la tabla */
+.tabla {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 1200px;
+  margin: 40px auto;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* 🔶 Tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px; /* ✔ espacio entre título y tabla */
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  font-weight: bold;
+  border-bottom: 2px solid #ccc;
+}
+
+/* 🔶 Fila al pasar el mouse */
+tbody tr:hover {
+  background: #f7f7f7;
+}
+
+/* 🔶 PAGINACIÓN (para que quede debajo) */
+.pagination {
+  margin-top: 25px !important;
+}
+
+/* Centrar y separar */
+.pagination .page-item .page-link {
+  color: #d35400;
+}
+
+.pagination .page-item.active .page-link {
+  background: #d35400;
+  border-color: #d35400;
+  color: white;
+}

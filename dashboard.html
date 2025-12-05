@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Craftencia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Questrial&display=swap" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+<div style="text-align: right; padding: 20px;">
+        <a href="logout.php" class="btn btn-danger">
+            Cerrar Sesión
+        </a>
+    </div>
+<h1 class="text-center mt-4">Agregar Producto - Craftencia</h1>
+
+<div class="card mt-4">
+<form id="form-producto" method="POST" enctype="multipart/form-data">
+
+  <label>Nombre del Producto</label>
+    <input type="text" id="nombre" name="nombre" placeholder="Ej: Collar Perla Dorada" required />
+
+  <label>Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="3" placeholder="Describe el producto" required></textarea>
+
+  <label>Precio (COP)</label>
+    <input type="number" id="precio" name="precio" placeholder="Ej: 25000" required />
+
+
+<div class="mb-3">
+  <label>Imagen actual:</label>
+  <br>
+  <img id="preview-imagen" src="" alt="Sin imagen" style="max-width:150px; max-height:150px;">
+</div>
+<input type="file" id="imagen" name="imagen" class="form-control">
+
+  <label>Cantidad Disponible</label>
+  <div class="cantidad-box">
+    <button type="button" onclick="cambiarCantidad(-1)">-</button>
+        <input type="number" id="cantidad" name="cantidad" value="1" min="1" required />
+    <button type="button" onclick="cambiarCantidad(1)">+</button>
+  </div>
+
+  <label>Etiqueta del producto</label>
+    <select id="etiqueta" name="etiqueta" required></select>
+
+  <label>Categoria</label>
+    <select id="categoria" name="categoria" required></select>
+
+  <label>Región</label>
+    <select id="region" name="region" required></select>
+
+  <label>Está activo?</label>
+    <select id="activo" name="activo">
+    <option value="0">No</option>
+    <option value="1" selected>Sí</option>
+  </select>
+<input type="hidden" id="id_producto" name="id_producto">
+
+  <button type="submit" class="submit-btn">Guardar Producto</button>
+
+</form>
+
+</div>
+
+<div class="tabla">
+  <h2>Lista de Productos</h2>
+
+  <table class="table table-striped table-bordered mt-4">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Categoria</th>
+            <th>Etiqueta</th>
+            <th>Región</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody id="tabla-productos">
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-center mt-4">
+    <ul class="pagination" id="paginacion"></ul>
+</div>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/dashboard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

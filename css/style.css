@@ -1,0 +1,685 @@
+
+
+/* -------------------- css general -----------------------------------------------------------*/
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow-x: hidden;
+}
+body {
+  background-color: var(--color-background-base); 
+  font-family: Questrial; 
+  color: var(--color-text-dark);
+  padding-top: 80px;
+}
+section {
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+:root {
+  --color-background-base: #f7f3e9;
+  --color-shadow: rgba(0, 0, 0, 0.15);
+  --color-text-dark: #333;
+  --botones: #e95337;
+  --amazonia: #ff6347;
+  --andina: #ffa500;
+  --caribe: #3cb371;
+  --insular: #32cd32;
+  --pacifica: #1e90ff;
+  --orinoquia: #ffd700;
+}
+h1 {
+  font-size: 50px;
+  margin-top: 50px;
+  margin-bottom: 10px;
+  text-align: center;
+  color: var(--color-text-dark);
+}
+h2 {
+  font-size: 40px;
+}
+p {
+  font-size: 20px;
+  color: var(--color-text-dark);
+}
+
+/*==================================== barra de navegacion ====================================*/
+nav {
+  display: flex;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: var(--color-background-base);
+  box-shadow: 0 2px 5px var(--color-shadow);
+  align-items: center;
+  padding: 0px 15px;
+}
+nav img {
+  width: 70px;
+  padding: 0;
+  margin: 0;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--color-text-dark);
+  display: block;
+  padding: 12px 10px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+nav ul li a:hover {
+  background-color: var(--botones);
+  color: white;
+}
+header hr {
+  display: none;
+}
+
+.footer-customer-care {
+  background-color: var(--amazonia);
+  display: flex;
+  justify-content: space-around;
+  padding: 50px 20px;
+  color: white;
+  font-size: 20px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.footer-customer-care .footer-column {
+  min-width: 200px;
+  margin-bottom: 20px;
+}
+
+.footer-customer-care h3 {
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+.RedesSociales svg {
+  padding: 3px;
+}
+
+footer {
+  background-color: var(--color-text-dark);
+  font-size: large;
+  text-align: center;
+  color: #ffff;
+  padding: 10px;
+}
+
+@media (max-width: 900px) {
+  .Contenido {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navegacionTotal ul {
+    gap: 15px;
+  }
+  .navegacionTotal img {
+    width: 90px;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+  }
+
+  .swiper-slide img {
+    height: 140px;
+  }
+  .footer-customer-care {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .Contenido img {
+    margin: 0 auto;
+  }
+  .descripcionColombia {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .descripcionColombia img {
+    max-width: 90%;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .descripcionColombia p {
+    text-align: justify;
+    font-size: 18px;
+  }
+  .footer-customer-care {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .nosotros {
+    flex-direction: column; 
+    text-align: center;
+  }
+
+  .nosotros img,
+  .descripcionNosotros {
+    width: 100%; 
+  }
+  .banner {
+    padding: 40px 20px;
+    height: auto;
+    justify-content: flex-end;
+  }
+
+  .banner h1,
+  .banner h6 {
+    margin-left: 0;
+    width: 90%;
+  }
+
+  .banner h1 {
+    font-size: clamp(1.8rem, 7vw, 3rem);
+  }
+
+  .banner h6 {
+    font-size: clamp(1rem, 4vw, 1.4rem);
+  }
+
+  .banner button {
+    margin-left: 0;
+    width: fit-content;
+  }
+
+  .contacto {
+    margin: 0;
+    padding: 40px 20px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .contacto button {
+    margin-left: 0;
+    width: auto;
+  }
+  .banner h1 {
+    font-size: 70px !important;
+  }
+
+  .banner h6 {
+    font-size: 30px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navegacionTotal img {
+    width: 90px;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+  }
+
+  .swiper-slide img {
+    height: 140px;
+  }
+  .Contenido {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .navegacionTotal ul {
+    gap: 15px;
+  }
+  .footer-customer-care {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .descripcionColombia {
+    flex-direction: column; 
+    text-align: center;
+  }
+
+  .descripcionColombia img {
+    max-width: 90%;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .descripcionColombia p {
+    text-align: justify;
+    font-size: 18px;
+  }
+  .nosotros {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nosotros img,
+  .descripcionNosotros {
+    width: 100%; 
+  }
+  .banner {
+    padding: 40px 20px;
+    height: auto;
+    justify-content: flex-end;
+  }
+
+  .banner h1 {
+    margin-left: 0;
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    width: 90%;
+  }
+
+  .banner h6 {
+    margin-left: 0;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    width: 90%;
+  }
+
+  .banner button {
+    margin-left: 0;
+    margin-right: 0;
+    width: fit-content;
+  }
+
+
+  .contacto {
+    margin: 0; 
+    padding: 40px 20px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .contacto button {
+    margin-left: 0; 
+    width: auto;
+  }
+  .listado-productos,
+  .pagination,
+  .banner {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+  }
+  .listado-productos {
+    /* Esto ya lo tenías y es correcto: 1 columna en móviles pequeños */
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  body {
+    padding-top: 65px; /* Nav más pequeño = padding más pequeño */
+  }
+  nav {
+    padding: 5px 10px; /* ⭐ Igual: poco, NO porcentual */
+  }
+
+  nav img {
+    width: 55px;
+    padding: 0; /* ⭐ super importante */
+  }
+
+  nav ul li a {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+  .nosotros {
+    flex-direction: column; /* Pone uno debajo del otro */
+    text-align: center;
+  }
+
+  .nosotros img,
+  .descripcionNosotros {
+    width: 100%; /* Ocupan todo el ancho en celular */
+  }
+  .banner {
+    padding: 40px 20px;
+    height: auto;
+    justify-content: flex-end;
+  }
+
+  .banner h1 {
+    margin-left: 0;
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    width: 90%;
+  }
+
+  .banner h6 {
+    margin-left: 0;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    width: 90%;
+  }
+
+  .banner button {
+    margin-left: 0;
+    margin-right: 0;
+    width: fit-content;
+  }
+
+  /* CONTACTO FIX */
+  .contacto {
+    margin: 0; /* <-- Elimina los 350px que la sacaban de pantalla */
+    padding: 40px 20px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .contacto button {
+    margin-left: 0; /* <-- Ya no queda fuera de pantalla */
+    width: auto;
+  }
+}
+@media (max-width: 991px) {
+  /* Ajustar el padding en el contenedor Swiper */
+  .swiper {
+    padding: 0 70px; /* Aplica un padding horizontal en el contenedor Swiper */
+  }
+
+  /* Asegurar que las imágenes dentro de los slides se ajusten al 100% de su contenedor */
+  .swiper-slide img {
+    width: 100%; /* La imagen ocupa el 100% del ancho de su contenedor */
+  }
+  .nosotros {
+    flex-direction: column; /* Pone uno debajo del otro */
+    text-align: center;
+  }
+
+  .nosotros img,
+  .descripcionNosotros {
+    width: 100%; /* Ocupan todo el ancho en celular */
+  }
+  .banner {
+    padding: 40px 20px;
+    height: auto;
+    justify-content: flex-end;
+  }
+
+  .banner h1 {
+    margin-left: 0;
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    width: 90%;
+  }
+
+  .banner h6 {
+    margin-left: 0;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    width: 90%;
+  }
+
+  .banner button {
+    margin-left: 0;
+    margin-right: 0;
+    width: fit-content;
+  }
+
+  /* CONTACTO FIX */
+  .contacto {
+    margin: 0; /* <-- Elimina los 350px que la sacaban de pantalla */
+    padding: 40px 20px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .contacto button {
+    margin-left: 0; /* <-- Ya no queda fuera de pantalla */
+    width: auto;
+  }
+}
+/* ================= Animación scroll ================= */
+
+[data-anim] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+[data-anim].mostrar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .banner {
+    height: auto !important;
+    padding: 60px 20px !important;
+  }
+
+  .banner h1,
+  .banner h6,
+  .banner button {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+
+  .banner h1 {
+    font-size: 2.3rem !important;
+  }
+
+  .banner h6 {
+    font-size: 1.1rem !important;
+  }
+
+  .banner button {
+    font-size: 1rem !important;
+    width: fit-content !important;
+  }
+
+  /* CONTACTO */
+  .contacto {
+    margin: 20px auto !important;
+    width: 90% !important;
+    padding: 30px 20px !important;
+  }
+
+  .contacto button {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  /* 2. Misión y Visión UNA BAJO LA OTRA */
+  .contenedor-mision-vision {
+    display: flex;
+    flex-direction: column !important;
+    gap: 20px;
+  }
+
+  .mision,
+  .vision {
+    width: 100% !important;
+    text-align: center;
+  }
+
+  .misionvision {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contenidoContacto {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contenidoContacto svg {
+    margin-bottom: 10px;
+  }
+  .nosotros {
+    flex-direction: column; /* OK: Apilarlos */
+    gap: 20px; /* Reducir el espacio */
+    height: auto; /* **IMPORTANTE:** Eliminar la altura fija en móvil */
+    padding: 20px; /* Ajustar el padding */
+    border-radius: 20px; /* Reducir el radio del borde */
+    max-width: 90%; /* Ajustar al 90% del ancho de la pantalla */
+  }
+
+  /* B. Para los elementos internos */
+  .nosotros img {
+    width: 80%; /* Hacer la imagen más pequeña */
+    height: auto;
+    max-width: 300px;
+  }
+
+  .descripcionNosotros {
+    width: 100%; /* **CRUCIAL:** Ocupar el 100% del ancho del contenedor */
+    text-align: center; /* Centrar el texto en móvil */
+  }
+  .infocontacto {
+    /* A. Contenedor principal: Cambiar a vertical */
+    flex-direction: column; /* **CRUCIAL:** Apilar la info y el mapa */
+    margin: 30px 10px; /* Reducir el margen a algo razonable */
+    padding: 20px 10px; /* Ajustar padding */
+    gap: 0; /* Eliminar el gap horizontal */
+    border-radius: 15px;
+    box-sizing: border-box; /* Asegurar que el padding no cause overflow */
+    width: auto; /* Dejar que el margen controle el ancho */
+  }
+
+  .infocontacto .division {
+    columns: 1; /* Esto ya estaba, pero confirma que no rompa el layout */
+  }
+
+  /* B. Items de contacto: Ya están flex en columna, pero asegurar consistencia */
+  .infocontacto .contenidoContacto {
+    flex-direction: row; /* Mantener icono y texto en línea si es posible */
+    align-items: flex-start; /* Alinear arriba */
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .infocontacto .contenidoContacto p {
+    font-size: 18px; /* Reducir la fuente */
+    text-align: left; /* Alinear el texto a la izquierda para mejor lectura */
+    font-weight: normal;
+  }
+
+  /* C. El Iframe (Mapa) */
+  .infocontacto iframe {
+    width: 100% !important; /* **CRUCIAL:** Ocupar todo el ancho disponible */
+    height: 250px; /* Reducir la altura para ahorrar espacio vertical */
+    margin: 20px 0 0 0; /* Ajustar márgenes */
+  }
+}
+
+/* Ocultar el botón en pantallas grandes */
+@media (min-width: 1025px) {
+  #btn-toggle-filtros {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* CRUCIAL: Esta regla debe ser FIXED si quieres que el filtro se deslice (mejor UX). */
+  /* Usaremos la clase 'activo' con JS para abrirlo/cerrarlo. */
+  .sidebar-filtros {
+    position: fixed; /* 👈 Cambiar de static a fixed para el deslizamiento */
+    top: 80px;
+    left: -300px; /* Oculto */
+    width: 280px;
+    height: calc(100vh - 80px);
+    background-color: white;
+    padding: 20px;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+    z-index: 200;
+    overflow-y: auto;
+    transition: left 0.3s ease-in-out;
+    display: block; /* Para que funcione con 'left' */
+  }
+
+  /* Mostrar la barra lateral cuando tiene la clase 'activo' (añadida por JS) */
+  .sidebar-filtros.activo {
+    left: 0;
+  }
+
+  /* Adaptación de la cuadrícula principal para el móvil */
+  .catalogo-principal {
+    display: block; /* Desactivar flex o grid en mobile si el sidebar es fixed */
+    padding: 0 10px;
+  }
+  .listado-productos,
+  .pagination,
+  .banner {
+    grid-column: 1 / -1 !important; /* Fuerza a ocupar todo el ancho si hay grid */
+    width: 100%; /* Asegura el ancho completo en modo 'display: block' */
+    box-sizing: border-box;
+  }
+
+  .listado-productos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+    display: grid; /* Aseguramos que sigue siendo grid para los productos */
+  }
+  .catalogo-principal {
+    /* Se usa display: block o grid en mobile para que el botón se ajuste al ancho */
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 0 10px;
+  }
+
+  /* 💥 REGLA CRÍTICA PARA MOSTRAR EL BOTÓN 💥 */
+  #btn-toggle-filtros,
+  .btn-toggle-filtros {
+    display: flex; /* <-- ¡Esto lo hace visible! */
+    width: 100%; /* Ocupar el 100% del contenedor */
+    max-width: 400px; /* Tamaño máximo para centrarlo */
+    margin: 0; /* Centrado */
+    justify-content: center;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 50px;
+    font-weight: bold;
+    background-color: var(--botones);
+    color: white;
+    /* Asegura que el SVG dentro del botón sea visible */
+    fill: white;
+    stroke: white;
+
+  }
+
+
+
+  /* Asegúrate de que el sidebar que tenía position: static quede totalmente anulado */
+  .sidebar-filtros {
+    /* Usamos !important si es necesario para anular el 'position: static' anterior */
+    position: fixed !important;
+    z-index: 200;
+    /* ... el resto de estilos fixed ... */
+  }
+  .backdrop-filtros {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 190; /* CRÍTICO: Menor que el sidebar (200), pero mayor que el contenido (0/1) */
+    
+    /* Escondido por defecto */
+    opacity: 0; 
+    pointer-events: none; /* Ignora los clics cuando está invisible */
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* 📌 Muestra el backdrop y lo activa cuando la barra lateral está abierta */
+.sidebar-filtros.activo + .backdrop-filtros,
+.sidebar-filtros.activo ~ .backdrop-filtros {
+    opacity: 1;
+    pointer-events: auto; /* Permite clics para cerrar */
+}
+}

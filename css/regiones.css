@@ -1,0 +1,296 @@
+/*===================================== PAGINAS REGIONES ===========================================*/
+.descripcionColombia {
+  display: flex;
+  text-align: justify;
+  gap: 40px;
+  padding: 20px;
+  align-items: flex-start;
+}
+
+.descripcionColombia img {
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+
+.descripcionColombia p {
+  margin-top: 10px;
+} 
+.botonRegiones {
+  text-align: center;
+  margin: 20px auto;
+  h3 {
+    padding-bottom: 25px;
+  }
+}
+
+.botonRegiones ul {
+  display: flex;
+  justify-content: center;
+flex-wrap: wrap;
+  list-style: none;
+}
+.botonRegiones ul li a {
+  text-decoration: none;
+  color: var(--color-text-dark);
+  font-size: 22px;
+  font-weight: bolder;
+  gap: 35px;
+  padding: 20px 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+/* 1. Region Amazonica (#FF6347 - Tomate) */
+.botonRegiones ul li:nth-child(1) a:hover {
+  background-color: var(--amazonia);
+}
+
+/* 2. Region Andina (#FFA500 - Naranja) */
+.botonRegiones ul li:nth-child(2) a:hover {
+  background-color: var(--andina);
+}
+
+/* 3. Region Caribe (#3CB371 - Verde Medio Marino) */
+.botonRegiones ul li:nth-child(3) a:hover {
+  background-color: var(--caribe);
+}
+
+/* 4. Region Insular (#32CD32 - Verde Lima) */
+/* (Nota: Insular está en la posición 4 en tu HTML, lo he corregido aquí) */
+.botonRegiones ul li:nth-child(4) a:hover {
+  background-color: var(--insular);
+}
+
+/* 5. Region Pacifica (#1E90FF - Azul Dodger) */
+.botonRegiones ul li:nth-child(5) a:hover {
+  background-color: var(--pacifica);
+}
+
+/* 6. Region Orinoquia (#FFD700 - Oro) */
+.botonRegiones ul li:nth-child(6) a:hover {
+  background-color: var(--orinoquia);
+}
+
+/*---------------------------- contenido regiones -----------------------------------*/
+
+.subir{
+  position:fixed;
+  bottom: 20px;
+  background-color: var(--amazonia);
+  z-index: 100;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  margin-left: 20px;
+}
+.subir:hover{
+  transform: scale(1.1);
+}
+
+.seccionAmazonica h2, 
+.seccionAmazonica h3{
+  color: var(--amazonia);
+}
+
+ .Contenido {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 20px;
+  align-items: center;
+  flex-wrap: wrap; /* 🔥 Responsivo */
+}
+
+.Contenido .text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.Contenido img {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border: 2px solid var(--color-border);
+  box-shadow: 0 4px 8px var(--color-shadow);
+  border-radius: 5%;
+}
+
+.Contenido p {
+  text-align: justify;
+}
+
+.Contenido h3 {
+  font-size: 25px;
+}
+
+.Contenido li {
+  font-size: 20px;
+  color: var(--color-text-dark);
+  margin-left: 20px;
+}
+
+/* ---------------------------- card ------------------*/
+
+.swiper-text h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.swiper-text p {
+        font-size: 18px;
+  color: #555;
+  flex-grow: 1;
+  margin-bottom: 5px;
+}
+.container {
+  max-width: 100%; /* 🔹 Extiende el carrusel a todo el ancho */
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.swiper {
+  width: 100%;
+  height: auto;
+  padding: 0 30px;
+    margin-top: 20px;
+      position: relative;
+  z-index: 1;
+}
+
+.swiper-wrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+.swiper-slide {
+  background-color: #fff;
+  box-shadow: 0 10px 20px var(--color-shadow);
+  border-radius: 15px;
+  height: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s ease;
+  z-index: 10; /* Un valor relativamente alto */
+  position: relative; /* Necesario para que z-index funcione */
+  margin-bottom: 30px; /* Asegura espacio para la paginación abajo */
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 150px;
+  border-radius: 15px 15px 0 0;
+  object-fit: cover;
+}
+
+.swiper-slide-active {
+  transform: scale(1.03);
+}
+
+.swiper-text {
+  padding: 15px;
+  border-radius: 0 0 15px 15px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  flex-grow: 1;
+  height: 220px;
+}
+
+.swiper-pagination {
+  z-index: 5; /* Asegura que sea menor que las tarjetas */
+  margin-top: 15px;
+  position: relative; /* Aseguramos que el margen funcione */
+}
+.swiper-pagination-bullet {
+  background: #0a7c4a;
+  opacity: 0.7;
+}
+
+.swiper-pagination-bullet-active {
+  background: #ffd35a;
+  opacity: 1;
+}
+
+
+
+.swiper-text span {
+  display: block; /* Asegura que el número 2 esté en su propia línea */
+  margin: 5px 0;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+.swiper-text button {
+  width: 80%;
+  align-self: center;
+  place-self: center;
+  text-align: center;
+  margin-bottom: 10px;
+  background-image: radial-gradient(
+    100% 100% at 100% 0,
+    #ffd35a 0,
+    var(--amazonia) 100%
+  );
+
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  height: 35px;
+  width: 80%;
+  transition: box-shadow 0.15s, transform 0.15s;
+  font-size: 18px;
+}
+.swiper-text button:focus {
+  box-shadow: #ffd35a 0 0 0 1.5px inset, rgba(45, 35, 66, 0.4) 0 2px 4px,
+    rgba(45, 35, 66, 0.3) 0 7px 13px -3px, var(--amazonia) 0 -3px 0 inset;
+}
+.swiper-text button:hover {
+  box-shadow: rgba(45, 35, 66, 0.4) 0 4px 8px,
+    rgba(45, 35, 66, 0.3) 0 7px 13px -3px, var(--amazonia) 0 -3px 0 inset;
+  transform: translateY(-2px);
+}
+.swiper-text button:active {
+  box-shadow: var(--amazonia) 0 3px 7px inset;
+  transform: translateY(2px);
+}
+/*------------------------------------------region andina ---------------------------------------*/
+.seccionAndina h2,
+.seccionAndina h3{
+  color: var(--andina);
+}
+
+
+.seccionCaribe h2,
+.seccionCaribe h3{
+  color: var(--caribe);
+}
+.seccionInsular h2,
+.seccionInsular h3{
+  color: var(--insular);
+}
+.seccionPacifica h2,
+.seccionPacifica h3{
+  color: var(--pacifica);
+}
+.seccionOrinoquia h2,
+.seccionOrinoquia h3{
+  color:var(--orinoquia)
+}
+
+.seccionInsular .Contenido img{
+  float:left;
+  margin-right: 40px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.seccionInsular .Contenido .ul-contenido{
+    display: flex;
+  align-items: center; 
+  gap: 20px; 
+}
+.ul-contenido li{
+  padding: 10px;
+} 
